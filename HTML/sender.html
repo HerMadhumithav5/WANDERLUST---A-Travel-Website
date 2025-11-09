@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sender Page</title>
+</head>
+<body>
+    <h1>Sender Page</h1>
+    <form id="dataForm">
+        <label for="dataInput">Enter Data:</label>
+        <input type="text" id="dataInput" placeholder="Enter some text" required>
+        <button type="button" onclick="sendData()">Send</button>
+    </form>
+    <script>
+        function sendData() {
+            const data = document.getElementById('dataInput').value;
+            if (!data) {
+                alert("Please enter some data.");
+                return;
+            }
+            // Use localStorage to store data
+            localStorage.setItem('sharedData', data);
+            // Redirect to the receiver page
+            window.location.href = "/WANDERLUST-project/HTML/receiver.html";
+        }
+    </script>
+</body>
+</html>

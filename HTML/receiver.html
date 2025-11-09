@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receiver Page</title>
+</head>
+<body>
+    <h1>Receiver Page</h1>
+    <div id="displayData">Waiting for data...</div>
+    <script>
+        // Retrieve data from localStorage
+        const data = localStorage.getItem('sharedData');
+        const displayElement = document.getElementById('displayData');
+
+        if (data) {
+            displayElement.innerHTML = `Received Data: <strong>${data}</strong>`;
+        } else {
+            displayElement.innerHTML = "No data received.";
+        }
+    </script>
+</body>
+</html>

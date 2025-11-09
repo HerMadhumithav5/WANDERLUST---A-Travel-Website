@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Registration</title>
+  </head>
+  <body>
+    <h2>Register</h2>
+    <form id="registerForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" required /><br /><br />
+      <label for="email">Email:</label>
+      <input type="email" id="email" required /><br /><br />
+      <label for="password">Password:</label>
+      <input type="password" id="password" required /><br /><br />
+      <label for="contact">Contact:</label>
+      <input type="text" id="contact" required /><br /><br />
+      <button type="button" onclick="register()">Register</button>
+    </form>
+    <script>
+      function register() {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const contact = document.getElementById("contact").value;
+
+        if (!name || !email || !password || !contact) {
+          alert("All fields are required.");
+          return;
+        }
+        const user = { name, email, password, contact };
+        localStorage.setItem(email, JSON.stringify(user));
+        alert("Registration successful!");
+        window.location.href = "/WANDERLUST-project/HTML/login.html";
+      }
+    </script>
+  </body>
+</html>
